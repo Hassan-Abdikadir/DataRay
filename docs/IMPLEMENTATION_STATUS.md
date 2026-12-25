@@ -10,8 +10,8 @@ Status labels: `Not Started` | `In Progress` | `Implemented` | `Tested` | `Block
 | Products Registry | Dynamic product catalog (`GET/POST/PATCH`) | Implemented | Implemented | Implemented | Tested (Build) | Connect `apps/platform` UI to `apps/api` |
 | Organizations & Audit Logs | Multi-tenant orgs & audit log service | Implemented | Implemented | Implemented | Tested (Build) | Connect org table to `/api/v1/organizations` |
 | Departments & Employees | Hybrid company structure & directory | In Progress | Implemented | Implemented | Tested (Build) | Connect Company/HR UI forms to API |
-| Projects, Tasks & Sprints | PM & Developer workflows | In Progress | Implemented | Implemented | Tested (Build) | Connect Kanban UI to `/api/v1/tasks` |
-| Finance & Subscriptions | Accounting, invoices, billing | In Progress | Not Started | Implemented | Not Started | Build NestJS modules & Decimal ledger |
-| HR & Payroll | Attendance, leave, recruitment | In Progress | Not Started | Implemented | Not Started | Build NestJS modules & strict perms |
-| Customer & Support | Org self-service & ticket desk | In Progress | Not Started | Implemented | Not Started | Build NestJS modules & tenant guards |
-| DataRay AI | Authorized intelligence assistant | Not Started | Not Started | Not Started | Not Started | Build provider-independent AI interface |
+| Projects, Tasks & Sprints | PM & Developer workflows | Implemented | Implemented | Implemented | Tested (Build) | Connect remaining PM sprint/release views |
+| Finance & Subscriptions | Accounting, invoices, billing | In Progress | Implemented | Implemented | Tested (Build) | Connect Finance UI forms to `/api/v1/finance` |
+| HR & Payroll | Attendance, leave, recruitment | In Progress | Implemented | Implemented | Tested (Build) | Connect HR UI approvals to `/api/v1/hr` |
+| Customer & Support | Org self-service & ticket desk | In Progress | Implemented | Implemented | Tested (Build) | Connect Support UI to `/api/v1/support` |
+| DataRay AI | Authorized intelligence assistant | In Progress | Implemented | Implemented | Tested (Build) | Configure `DATARAY_AI_PROVIDER_KEY` when ready |
