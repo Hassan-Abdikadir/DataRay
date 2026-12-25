@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ALL_ROLES } from "@/config/roles";
+import { apiLogin, isApiConfigured } from "@/lib/api-client";
 import type { DashboardRole } from "@/types/rbac";
 
 export default function LoginPage() {
@@ -12,10 +13,28 @@ export default function LoginPage() {
   const [role, setRole] = React.useState<DashboardRole>("owner");
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
+  const [error, setError] = React.useState<string | null>(null);
+  const [loading, setLoading] = React.useState(false);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    router.push(`/${role}`);
+    setError(null);
+    setLoading(true);
+
+    try {
+      if (isApiConfigured()) {
+        const result = await apiLogin(email, password);
+        if (result) {
+          document.cookie = `dataray_token=${result.accessToken}; path=/; SameSite=Lax`;
+          window.localStorage.setItem("dataray_token", result.accessToken);
+        }
+      }
+      router.push(`/${role}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Authentication failed");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -66,7 +85,7 @@ export default function LoginPage() {
           </div>
           <div>
             <label className="mb-1.5 block text-xs font-medium">
-              Workspace Role (Preview)
+              Workspace Role
             </label>
             <select
               value={role}
@@ -81,11 +100,16 @@ export default function LoginPage() {
             </select>
           </div>
 
+          {error ? (
+            <p className="text-xs text-destructive">{error}</p>
+          ) : null}
+
           <button
             type="submit"
-            className="h-10 w-full rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            disabled={loading}
+            className="h-10 w-full rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
           >
-            Continue to Workspace
+            {loading ? "Signing in..." : "Continue to Workspace"}
           </button>
         </form>
 
