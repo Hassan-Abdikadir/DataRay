@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { KpiCard } from "@/components/widgets/kpi-card";
 import { DataTable } from "@/components/tables/data-table";
+import { OwnerAnalyticsChart } from "@/components/charts/owner-analytics-chart";
 
 const ownerKpis = [
   { title: "Total Products", value: "7", hint: "DataRay Portfolio", accent: "highlight" as const },
@@ -60,6 +61,8 @@ export default function OwnerOverviewPage() {
           <KpiCard key={kpi.title} {...kpi} />
         ))}
       </div>
+
+      <OwnerAnalyticsChart />
 
       <DataTable
         title="DataRay Product Registry"

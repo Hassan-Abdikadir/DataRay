@@ -6,8 +6,12 @@ import { RolesGuard } from "./common/guards/roles.guard";
 import { PrismaModule } from "./database/prisma.module";
 import { AuditLogsModule } from "./modules/audit-logs/audit-logs.module";
 import { AuthModule } from "./modules/auth/auth.module";
+import { DepartmentsModule } from "./modules/departments/departments.module";
+import { EmployeesModule } from "./modules/employees/employees.module";
 import { OrganizationsModule } from "./modules/organizations/organizations.module";
 import { ProductsModule } from "./modules/products/products.module";
+import { ProjectsModule } from "./modules/projects/projects.module";
+import { TasksModule } from "./modules/tasks/tasks.module";
 import { UsersModule } from "./modules/users/users.module";
 import { HealthController } from "./health.controller";
 
@@ -19,7 +23,11 @@ import { HealthController } from "./health.controller";
     AuthModule,
     UsersModule,
     OrganizationsModule,
+    DepartmentsModule,
+    EmployeesModule,
     ProductsModule,
+    ProjectsModule,
+    TasksModule,
   ],
   controllers: [HealthController],
   providers: [
