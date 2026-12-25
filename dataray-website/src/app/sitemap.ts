@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/solutions",
     "/services",
     "/industries",
+    "/technology",
+    "/portfolio",
     "/developers",
     "/resources",
     "/blog",
@@ -20,9 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/careers",
     "/partners",
     "/contact",
+    "/consultation",
     "/faq",
     "/privacy",
     "/terms",
+    "/cookies-policy",
   ];
 
   return routes.map((route) => ({
