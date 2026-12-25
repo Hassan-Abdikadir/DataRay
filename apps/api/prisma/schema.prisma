@@ -6,3 +6,389 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+// ==========================================
+// 1. IDENTITY & AUTHENTICATION
+// ==========================================
+
+enum UserStatus {
+  ACTIVE
+  INVITED
+  SUSPENDED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  fullName     String
+  status       UserStatus @default(ACTIVE)
+  mfaEnabled   Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  sessions       Session[]
+  userRoles      UserRole[]
+  orgMemberships OrganizationMember[]
+  employee       Employee?
+  auditLogs      AuditLog[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ==========================================
+// 2. RBAC (ROLES & PERMISSIONS)
+// ==========================================
+
+enum RoleCode {
+  OWNER
+  COMPANY_ADMIN
+  PRODUCT_MANAGER
+  DEVELOPER
+  FINANCE_MANAGER
+  HR_MANAGER
+  CUSTOMER
+  SUPPORT_AGENT
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  code        RoleCode @unique
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+
+  userRoles   UserRole[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  module      String
+  description String?
+
+  roles RolePermission[]
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model UserRole {
+  id             String  @id @default(cuid())
+  userId         String
+  roleId         String
+  organizationId String?
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role         Role          @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId, organizationId])
+}
+
+// ==========================================
+// 3. ORGANIZATIONS & COMPANY STRUCTURE
+// ==========================================
+
+enum OrganizationStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+model Organization {
+  id        String             @id @default(cuid())
+  name      String
+  slug      String             @unique
+  status    OrganizationStatus @default(ACTIVE)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  members       OrganizationMember[]
+  userRoles     UserRole[]
+  subscriptions Subscription[]
+  invoices      Invoice[]
+  tickets       Ticket[]
+  apiKeys       ApiKey[]
+}
+
+model OrganizationMember {
+  id             String   @id @default(cuid())
+  organizationId String
+  userId         String
+  isOrgAdmin     Boolean  @default(false)
+  joinedAt       DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+}
+
+model Department {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+
+  employees Employee[]
+}
+
+model Employee {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  departmentId String?
+  position     String
+  hiredAt      DateTime @default(now())
+
+  user       User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  department Department?        @relation(fields: [departmentId], references: [id])
+  attendance AttendanceRecord[]
+  leaves     LeaveRequest[]
+}
+
+model Team {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+}
+
+// ==========================================
+// 4. PRODUCTS & PROJECT MANAGEMENT
+// ==========================================
+
+enum ProductStatus {
+  PLANNING
+  IN_DEVELOPMENT
+  TESTING
+  READY_FOR_LAUNCH
+  LIVE
+  MAINTENANCE
+  DISCONTINUED
+}
+
+model Product {
+  id               String        @id @default(cuid())
+  slug             String        @unique
+  name             String
+  category         String
+  description      String
+  status           ProductStatus @default(PLANNING)
+  version          String        @default("1.0.0")
+  repositoryUrl    String?
+  productionUrl    String?
+  documentationUrl String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  projects      Project[]
+  subscriptions Subscription[]
+}
+
+enum TaskStatus {
+  BACKLOG
+  TODO
+  IN_PROGRESS
+  IN_REVIEW
+  TESTING
+  COMPLETED
+  BLOCKED
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  productId   String?
+  name        String
+  description String?
+  status      String   @default("ACTIVE")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  product Product? @relation(fields: [productId], references: [id])
+  tasks   Task[]
+  sprints Sprint[]
+}
+
+model Sprint {
+  id        String   @id @default(cuid())
+  projectId String
+  name      String
+  startsAt  DateTime
+  endsAt    DateTime
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tasks   Task[]
+}
+
+model Task {
+  id          String     @id @default(cuid())
+  projectId   String
+  sprintId    String?
+  title       String
+  description String?
+  status      TaskStatus @default(TODO)
+  priority    String     @default("MEDIUM")
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sprint  Sprint? @relation(fields: [sprintId], references: [id])
+}
+
+// ==========================================
+// 5. FINANCE & SUBSCRIPTIONS
+// ==========================================
+
+model SubscriptionPlan {
+  id        String   @id @default(cuid())
+  name      String
+  priceCents Int
+  interval  String   @default("MONTHLY")
+  createdAt DateTime @default(now())
+
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id             String   @id @default(cuid())
+  organizationId String
+  productId      String
+  planId         String
+  status         String   @default("ACTIVE")
+  renewsAt       DateTime
+  createdAt      DateTime @default(now())
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  product      Product          @relation(fields: [productId], references: [id])
+  plan         SubscriptionPlan @relation(fields: [planId], references: [id])
+}
+
+model Invoice {
+  id             String   @id @default(cuid())
+  organizationId String
+  invoiceNumber  String   @unique
+  amountCents    Int
+  currency       String   @default("USD")
+  status         String   @default("PENDING")
+  dueDate        DateTime
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  payments     Payment[]
+}
+
+model Payment {
+  id          String   @id @default(cuid())
+  invoiceId   String
+  amountCents Int
+  method      String
+  status      String   @default("COMPLETED")
+  paidAt      DateTime @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  title       String
+  category    String
+  amountCents Int
+  status      String   @default("PENDING")
+  incurredAt  DateTime @default(now())
+}
+
+// ==========================================
+// 6. HR (ATTENDANCE & LEAVE)
+// ==========================================
+
+model AttendanceRecord {
+  id         String    @id @default(cuid())
+  employeeId String
+  date       DateTime
+  status     String    @default("PRESENT")
+  checkIn    DateTime?
+  checkOut   DateTime?
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+}
+
+model LeaveRequest {
+  id         String   @id @default(cuid())
+  employeeId String
+  type       String
+  startsAt   DateTime
+  endsAt     DateTime
+  status     String   @default("PENDING")
+  createdAt  DateTime @default(now())
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+}
+
+// ==========================================
+// 7. SUPPORT, API & AUDIT LOGS
+// ==========================================
+
+model Ticket {
+  id             String   @id @default(cuid())
+  organizationId String
+  subject        String
+  priority       String   @default("NORMAL")
+  status         String   @default("NEW")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  messages     TicketMessage[]
+}
+
+model TicketMessage {
+  id        String   @id @default(cuid())
+  ticketId  String
+  senderId  String
+  body      String
+  isNote    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+}
+
+model ApiKey {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  keyHash        String   @unique
+  lastUsedAt     DateTime?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  resource  String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+}
