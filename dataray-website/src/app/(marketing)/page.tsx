@@ -1,18 +1,25 @@
-import { siteConfig } from "@/config/site";
+import { HeroSection } from "@/components/sections/hero-section";
+import { AboutSection } from "@/components/sections/about-section";
+import { ProductsSection } from "@/components/sections/products-section";
+import { ExpertiseSection } from "@/components/sections/expertise-section";
+import { SolutionsSection } from "@/components/sections/solutions-section";
+import { IndustriesSection } from "@/components/sections/industries-section";
+import { WhyDataRaySection } from "@/components/sections/why-dataray-section";
+import { TechInnovationSection } from "@/components/sections/tech-innovation-section";
+import { CtaSection } from "@/components/sections/cta-section";
 
 export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-6 text-center text-foreground">
-      <span className="inline-flex items-center rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-primary">
-        {siteConfig.platformName} · {siteConfig.headquarters}
-      </span>
-      <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">
-        {siteConfig.name}
-      </h1>
-      <p className="mt-3 text-lg text-primary">{siteConfig.tagline}</p>
-      <p className="mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-        {siteConfig.primaryMessage}
-      </p>
-    </main>
+    <>
+      <HeroSection />
+      <AboutSection />
+      <ProductsSection />
+      <ExpertiseSection />
+      <SolutionsSection />
+      <IndustriesSection />
+      <WhyDataRaySection />
+      <TechInnovationSection />
+      <CtaSection />
+    </>
   );
 }
