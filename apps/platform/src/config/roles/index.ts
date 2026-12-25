@@ -1,0 +1,78 @@
+import type { DashboardRole, RoleDefinition } from "@/types/rbac";
+
+export const ROLE_DEFINITIONS: Record<DashboardRole, RoleDefinition> = {
+  owner: {
+    id: "owner",
+    code: "01",
+    label: "Owner / Super Admin",
+    labelSo: "Milkiilaha / Super Admin",
+    description: "Global control across DataRay Technologies & DataRay Core.",
+    basePath: "/owner",
+    badgeColor: "text-[#C5F36B] border-[#C5F36B]/40 bg-[#C5F36B]/10",
+  },
+  company: {
+    id: "company",
+    code: "02",
+    label: "Company Admin",
+    labelSo: "Maamulaha Shirkadda",
+    description: "Daily company operations, departments, and internal teams.",
+    basePath: "/company",
+    badgeColor: "text-[#35D6A0] border-[#35D6A0]/40 bg-[#35D6A0]/10",
+  },
+  "product-manager": {
+    id: "product-manager",
+    code: "03",
+    label: "Product Manager",
+    labelSo: "Maamulaha Badeecadaha",
+    description: "Product lifecycle, roadmaps, features, QA, and releases.",
+    basePath: "/product-manager",
+    badgeColor: "text-[#35D6A0] border-[#35D6A0]/40 bg-[#35D6A0]/10",
+  },
+  developer: {
+    id: "developer",
+    code: "04",
+    label: "Developer",
+    labelSo: "Horumariye",
+    description: "Engineering tasks, repositories, APIs, and deployments.",
+    basePath: "/developer",
+    badgeColor: "text-sky-400 border-sky-400/40 bg-sky-400/10",
+  },
+  finance: {
+    id: "finance",
+    code: "05",
+    label: "Finance Manager",
+    labelSo: "Maamulaha Maaliyadda",
+    description: "Accounting, revenue, expenses, invoices, and reporting.",
+    basePath: "/finance",
+    badgeColor: "text-emerald-400 border-emerald-400/40 bg-emerald-400/10",
+  },
+  hr: {
+    id: "hr",
+    code: "06",
+    label: "HR Manager",
+    labelSo: "Maamulaha Shaqaalaha",
+    description: "People operations, recruitment, attendance, leave, and payroll.",
+    basePath: "/hr",
+    badgeColor: "text-amber-400 border-amber-400/40 bg-amber-400/10",
+  },
+  customer: {
+    id: "customer",
+    code: "07",
+    label: "Customer / Organization",
+    labelSo: "Macmiil / Shirkad",
+    description: "Organization portal, subscriptions, billing, and API access.",
+    basePath: "/customer",
+    badgeColor: "text-teal-300 border-teal-300/40 bg-teal-300/10",
+  },
+  support: {
+    id: "support",
+    code: "08",
+    label: "Support Agent",
+    labelSo: "Adeegga Macaamiisha",
+    description: "Support tickets, customer conversations, and knowledge base.",
+    basePath: "/support",
+    badgeColor: "text-indigo-300 border-indigo-300/40 bg-indigo-300/10",
+  },
+};
+
+export const ALL_ROLES: RoleDefinition[] = Object.values(ROLE_DEFINITIONS);
