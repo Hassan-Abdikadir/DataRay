@@ -1,0 +1,13 @@
+services:
+  api:
+    build:
+      context: ../../apps/api
+      dockerfile: ../../infrastructure/docker/api.Dockerfile
+    restart: always
+    env_file:
+      - ../../apps/api/.env
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres
+      - redis
