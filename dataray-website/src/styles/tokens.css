@@ -1,0 +1,67 @@
+/**
+ * DataRay Technologies Design Tokens
+ * Brand Palette:
+ * - Deep Midnight: #071B2B
+ * - Emerald:       #087F68
+ * - Digital Mint:  #35D6A0
+ * - Lime Signal:   #C5F36B
+ */
+
+:root {
+  /* Light Mode Surfaces & Ink */
+  --background: #f6faf9;
+  --foreground: #071b2b;
+  --card: #ffffff;
+  --card-foreground: #071b2b;
+  --popover: #ffffff;
+  --popover-foreground: #071b2b;
+  --muted: #eaf2f0;
+  --muted-foreground: #47606f;
+  --border: #d4e3df;
+  --input: #d4e3df;
+
+  /* Brand Accents */
+  --primary: #087f68;
+  --primary-foreground: #ffffff;
+  --secondary: #071b2b;
+  --secondary-foreground: #f6faf9;
+  --accent: #35d6a0;
+  --accent-foreground: #071b2b;
+  --highlight: #c5f36b;
+  --highlight-foreground: #071b2b;
+
+  /* Semantic */
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --ring: #087f68;
+  --radius: 0.75rem;
+}
+
+.dark {
+  /* Dark-First Enterprise Surfaces & Ink */
+  --background: #071b2b;
+  --foreground: #eef7f4;
+  --card: #0c2438;
+  --card-foreground: #eef7f4;
+  --popover: #0c2438;
+  --popover-foreground: #eef7f4;
+  --muted: #112f47;
+  --muted-foreground: #96b3c4;
+  --border: #193c58;
+  --input: #193c58;
+
+  /* Brand Accents */
+  --primary: #35d6a0;
+  --primary-foreground: #071b2b;
+  --secondary: #087f68;
+  --secondary-foreground: #ffffff;
+  --accent: #087f68;
+  --accent-foreground: #eef7f4;
+  --highlight: #c5f36b;
+  --highlight-foreground: #071b2b;
+
+  /* Semantic */
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --ring: #35d6a0;
+}
